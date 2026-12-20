@@ -29,6 +29,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .t{color:var(--mu);font-size:.9rem;display:flex;justify-content:space-between}
 .m{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px 16px;margin:0 0 10px}
 .m b{display:block}.m span{color:var(--mu)}
+.t{align-items:center}.g.on{background:var(--ac);color:var(--acf);border-color:var(--ac)}.f{padding:4px 12px;margin:0}
 </style>
 </head>
 <body>
@@ -89,26 +90,30 @@ const names={1:"1 деңгей — қысқа анықтамалар",2:"2 де�
 const $=document.getElementById("app");
 const sh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-let Q,i,score,wrong,lvl;
+let Q,i,score,wrong,lvl,ans,cnt=10;
+document.onkeydown=e=>{const b=$.querySelectorAll("[data-j]"),k=b[e.key-1],n=document.querySelector("#nx .p");if(k&&!k.disabled)k.click();else if(e.key=="ArrowRight"&&n)n.click()};
 function home(){
   const n=l=>D.filter(x=>l==0||x[0]==l).length;
-  $.innerHTML=`<h1>Вебпрограммирование: теория</h1><p class="s">К термину выберите верное определение. Только теория из конспекта.</p>`+
+  $.innerHTML=`<h1>Вебпрограммирование: теория</h1><p class="s">К термину выберите верное определение. Только теория из конспекта.</p><p class="s">Сұрақ саны:</p><div id="cn">${[10,20,0].map(c=>`<button class="g${c==cnt?" on":""}" data-c="${c}">${c||"Барлығы"}</button>`).join("")}</div><p class="s" style="margin-top:16px">Деңгейді таңдаңыз:</p>`+
   [1,2,3,0].map(l=>`<button class="b" data-l="${l}">${l?names[l]:"Все уровни вперемешку"}<small>${n(l)} сұрақ</small></button>`).join("");
-  $.querySelectorAll("[data-l]").forEach(b=>b.onclick=()=>{lvl=+b.dataset.l;run(sh(D.filter(x=>lvl==0||x[0]==lvl)))});
+  $.querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>{cnt=+b.dataset.c;$.querySelectorAll("[data-c]").forEach(x=>x.classList.toggle("on",x===b))});
+  $.querySelectorAll("[data-l]").forEach(b=>b.onclick=()=>{lvl=+b.dataset.l;run(sh(D.filter(x=>lvl==0||x[0]==lvl)).slice(0,cnt||999))});
 }
-function run(list){Q=list;i=0;score=0;wrong=[];show()}
+function run(list){Q=list;i=0;score=0;ans=0;wrong=[];show()}
 function show(){
   if(i>=Q.length)return end();
   const q=Q[i],k=q[1].split(" ")[0];
   const others=sh(D.filter(x=>x[0]==q[0]&&x!==q&&x[1].split(" ")[0]!=k)).slice(0,3);
   const opts=sh([q,...others]);
-  $.innerHTML=`<div class="t"><span>${i+1} / ${Q.length}</span><span>${score} дұрыс</span></div><div class="bar"><i style="width:${i/Q.length*100}%"></i></div>
+  $.innerHTML=`<div class="t"><span>${i+1} / ${Q.length}</span><span>${score} дұрыс</span><button class="g f" id="fin">Аяқтау</button></div><div class="bar"><i style="width:${i/Q.length*100}%"></i></div>
   <p class="s">Дұрыс анықтаманы таңдаңыз</p><h2>${esc(q[1])}</h2>`+
-  opts.map((o,j)=>`<button class="b" data-j="${j}">${esc(o[2])}</button>`).join("")+`<div id="nx"></div>`;
+  opts.map((o,j)=>`<button class="b" data-j="${j}">${j+1}. ${esc(o[2])}</button>`).join("")+`<div id="nx"><button class="g" id="sk">Өткізу</button></div>`;
+  document.getElementById("fin").onclick=end;
+  document.getElementById("sk").onclick=()=>{i++;show()};
   $.querySelectorAll("[data-j]").forEach(b=>b.onclick=()=>{
     const ok=opts[+b.dataset.j]===q;
     $.querySelectorAll("[data-j]").forEach(x=>{x.disabled=true;if(opts[+x.dataset.j]===q)x.classList.add("ok")});
-    if(ok)score++;else{b.classList.add("er");wrong.push(q)}
+    ans++;if(ok)score++;else{b.classList.add("er");wrong.push(q)}
     $.querySelector(".t span:last-child").textContent=score+" дұрыс";
     const n=document.getElementById("nx");
     n.innerHTML=`<button class="p">${i+1<Q.length?"Келесі →":"Нәтиже"}</button>`;
@@ -116,7 +121,7 @@ function show(){
   });
 }
 function end(){
-  $.innerHTML=`<h1>Нәтиже: ${score} / ${Q.length}</h1><p class="s">${wrong.length?"Қателер төменде:":"Қате жоқ!"}</p>`+
+  $.innerHTML=`<h1>Нәтиже: ${score} / ${ans}</h1><p class="s">${ans?Math.round(score/ans*100):0}% дұрыс · жауапсыз: ${Q.length-ans}${wrong.length?" · қателер төменде:":ans?" · қате жоқ!":""}</p>`+
   wrong.map(q=>`<div class="m"><b>${esc(q[1])}</b><span>${esc(q[2])}</span></div>`).join("")+
   (wrong.length?`<button class="p" id="rw">Қателерді қайталау</button> `:"")+`<button class="g" id="ag">Қайта бастау</button><button class="g" id="hm">Мәзір</button>`;
   const w=wrong.slice();
