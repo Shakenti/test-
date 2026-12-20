@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Квиз: вебпрограммирование (теория)</title>
+<meta name="claude:search" content="Учебный квиз для подготовки к экзамену по вебпрограммированию. Только теория: к термину нужно выбрать верное определение из четырёх вариантов, сразу видно правильный ответ. Три уровня сложности, повтор ошибок в конце. Простой светлый и тёмный вид, без игровых элементов.">
+<style>
+:root{--bg:#f6f7f9;--fg:#1c2024;--mu:#5d6670;--card:#fff;--bd:#d9dee4;--ac:#2f5fd0;--acf:#fff;--ok:#1d7a3e;--okb:#e3f4e9;--er:#b3261e;--erb:#fbe8e6;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15181c;--fg:#e8ebee;--mu:#9aa4ae;--card:#1e2328;--bd:#343b43;--ac:#7ea2ff;--acf:#101418;--ok:#6fd08f;--okb:#1b3326;--er:#ff8a80;--erb:#3b2220}}
+:root[data-theme="dark"]{--bg:#15181c;--fg:#e8ebee;--mu:#9aa4ae;--card:#1e2328;--bd:#343b43;--ac:#7ea2ff;--acf:#101418;--ok:#6fd08f;--okb:#1b3326;--er:#ff8a80;--erb:#3b2220}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:680px;margin:0 auto;padding:20px 16px 40px}
+h1{font-size:1.4rem;margin:0 0 4px}h2{font-size:1.25rem;margin:8px 0 16px;line-height:1.35}
+p.s{color:var(--mu);margin:0 0 20px}
+button{font:inherit;color:inherit;cursor:pointer}
+.b{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px 16px;margin:0 0 10px}
+.b:hover:not(:disabled){border-color:var(--ac)}
+.b small{display:block;color:var(--mu)}
+.b.ok{background:var(--okb);border-color:var(--ok)}
+.b.er{background:var(--erb);border-color:var(--er)}
+.b:disabled{cursor:default;opacity:1;color:inherit}
+.p{background:var(--ac);color:var(--acf);border:0;border-radius:12px;padding:12px 20px;font-weight:600;margin-top:6px}
+.g{background:none;border:1px solid var(--bd);border-radius:12px;padding:12px 20px;margin:6px 6px 0 0}
+.bar{height:6px;background:var(--bd);border-radius:3px;margin:0 0 14px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--ac)}
+.t{color:var(--mu);font-size:.9rem;display:flex;justify-content:space-between}
+.m{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px 16px;margin:0 0 10px}
+.m b{display:block}.m span{color:var(--mu)}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+const raw=`1|Client–Server архитектурасы|Клиент сұраныс жібереді, сервер оны өңдеп жауап қайтарады; деректер мен логика серверде сақталады.
+1|Клиент пен сервердің рөлі|Клиент интерфейсті көрсетеді; сервер логиканы орындап, ДҚ-мен жұмыс істеп, жауап қайтарады.
+1|MVC|Model (дерек), View (көрініс), Controller (сұранысты өңдеп, оларды байланыстырады).
+1|MVT|Django-да қолданылады: Model, View (логика), Template (HTML шаблон).
+1|REST|Ресурстармен HTTP әдістері (GET, POST, PUT, DELETE) арқылы жұмыс істейтін API стилі.
+1|HTTP|Клиент пен сервер арасындағы деректер алмасуға арналған қолданбалы деңгейдегі протокол (сұраныс–жауап).
+1|GET|Серверден дерек алу; параметрлер URL-де жіберіледі, деректі өзгертпейді.
+1|POST|Серверге дерек жіберу; деректер сұраныс денесінде (body) жіберіледі.
+1|Status code|Сервер жауабындағы үш таңбалы сан, сұраныстың нәтижесін көрсетеді.
+1|404|Not Found — сұралған ресурс серверде табылмады.
+1|Cookie|Сервер браузерге сақтатқан шағын мәтіндік деректер.
+1|Session|Пайдаланушының күйі, сервер жағында сақталады; клиентте тек session ID болады.
+1|Flask|Python тіліндегі жеңіл (микро) веб-фреймворк: маршруттар, Jinja2 шаблондары.
+1|Flask ерекшеліктері|Жеңіл, икемді, құрылымды өзің таңдайсың, кітапханалар арқылы кеңейтіледі, прототипке ыңғайлы.
+1|Form|HTML <form> — пайдаланушыдан деректі жинап серверге жібереді (action, method).
+1|Валидация|Енгізілген деректің дұрыстығын, толықтығын және форматын тексеру.
+1|ORM|Кестені класқа, жолды объектке айналдырып, SQL жазбай Python кодымен жұмыс істеуге мүмкіндік береді.
+1|Деректер қорының қызметі|Деректі ұйымдастырып сақтау, іздеу, өзгерту, өшіру, тұтастығы мен қауіпсіздігін қамтамасыз ету.
+1|JSON|{"кілт": "мән"} түріндегі жеңіл, оқуға оңай, тілге тәуелсіз деректер алмасу форматы.
+1|Endpoint|API-дің нақты URL мекенжайы (мысалы, /api/users), сол арқылы белгілі әрекет орындалады.
+1|Login|Логин мен құпиясөзді тексеріп, жеке кабинетке рұқсат беру процесі (аутентификация).
+1|Register|Жаңа пайдаланушының деректерін ДҚ-ға тіркеу; құпиясөз хэш күйінде сақталады.
+1|JWT|Цифрлық қолтаңбамен қорғалған токен: header.payload.signature.
+1|Fetch|JavaScript арқылы бетті қайта жүктемей HTTP сұраныс жіберетін заманауи API (Promise қайтарады).
+1|AJAX|Бетті толық жаңартпай, серверден деректі асинхронды алып, бетті бөлшектеп жаңарту технологиясы.
+1|Django|«Batteries included» Python фреймворкі: ORM, admin панелі, аутентификация, формалар, MVT.
+1|Django project|Бүкіл сайттың конфигурациясы мен баптауы (settings.py, urls.py); ішінде бір немесе бірнеше app болады.
+1|Django app|Жобаның ішіндегі функционалды модуль (users, blog), өз модельдері, view-лары, шаблондары бар.
+1|API|Бір бағдарламаның екіншісімен өзара әрекеттесу ережелері мен әдістері жиынтығы.
+1|Кэш|Жиі қолданылатын деректің уақытша жылдам жадта сақталуы; жылдамдықты арттырады.
+2|GET және POST айырмашылығы|GET — дерек алу, URL-де, идемпотентті; POST — дерек жіберу/жасау, body-де, қауіпсіздеу.
+2|Status code топтары|2xx — сәтті, 3xx — қайта бағыттау, 4xx — клиент қатесі, 5xx — сервер қатесі.
+2|Cookie мен Session айырмашылығы|Cookie — браузерде (~4 КБ), өзгертуге болады; Session — серверде, клиентте тек ID.
+2|ORM артықшылықтары|SQL жазбау, SQL injection-нан қорғау, ДҚ-ны ауыстыру оңай, миграциялар.
+2|JWT бөліктері|Header (алгоритм), Payload (claims), Signature (құпия кілтпен жасалған қолтаңба).
+2|Migration мақсаты|Модель өзгерістерін ДҚ схемасына қауіпсіз қолдану: makemigrations, migrate.
+2|CRUD|Create, Read, Update, Delete — деректермен төрт негізгі операция.
+2|REST API принциптері|Client–Server, Stateless, Cacheable, Uniform interface, Layered system.
+2|Валидация түрлері|Клиенттік (HTML5, JS) және серверлік (міндетті, өйткені клиенттікті айналып өтуге болады).
+2|Django Admin|Дайын интерфейс: модельдерді қосу, өзгерту, өшіру, іздеу, сүзгі, рұқсаттарды басқару.
+3|Stateless артықшылықтары|Сервер клиент күйін сақтамайды: масштабтау оңай, session синхронизациясы керек емес.
+3|Session hijacking|Шабуылдаушы session ID-ді ұрлап, жәбірленуші болып кіреді; қорғаныс: HTTPS, HttpOnly, Secure, SameSite.
+3|Rate limiting|Уақыт бірлігіндегі сұраныс санын шектейді; асып кетсе 429 Too Many Requests қайтарылады.
+3|CSRF шабуылы|Аутентификацияланған пайдаланушының атынан жалған сұраныс жіберу; қорғаныс — CSRF-токен, SameSite.
+3|XSS шабуылы|Бетке зиянды JavaScript енгізу (Stored, Reflected, DOM-based); қорғаныс — escape, CSP.
+3|Authentication және Authorization|Аутентификация — «сен кімсің?» (401); авторизация — «не істеуге рұқсат?» (403).
+3|OAuth2|Парольді бермей, үшінші тарап қолданбаға шектеулі қолжетімділік беру хаттамасы (code → access token).
+3|Prompt injection|Кіріс мәтініне модельдің бастапқы нұсқауын айналып өтетін жасырын команда жазу.
+3|Logging және monitoring айырмашылығы|Logging — болған оқиғалар жазбасы; monitoring — жүйе жағдайын нақты уақытта өлшеу және alert.
+3|Жүктемені теңгеру (load balancing)|Сұраныстарды бірнеше сервер арасында бөледі (round-robin, least connections), қолжетімділікті арттырады.`;
+const D=raw.split("\n").map(l=>{const a=l.split("|");return[+a[0],a[1],a[2]]});
+const names={1:"1 деңгей — қысқа анықтамалар",2:"2 деңгей — түсіндірме жауаптар",3:"3 деңгей — тереңдетілген"};
+const $=document.getElementById("app");
+const sh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let Q,i,score,wrong,lvl;
+function home(){
+  const n=l=>D.filter(x=>l==0||x[0]==l).length;
+  $.innerHTML=`<h1>Вебпрограммирование: теория</h1><p class="s">К термину выберите верное определение. Только теория из конспекта.</p>`+
+  [1,2,3,0].map(l=>`<button class="b" data-l="${l}">${l?names[l]:"Все уровни вперемешку"}<small>${n(l)} сұрақ</small></button>`).join("");
+  $.querySelectorAll("[data-l]").forEach(b=>b.onclick=()=>{lvl=+b.dataset.l;run(sh(D.filter(x=>lvl==0||x[0]==lvl)))});
+}
+function run(list){Q=list;i=0;score=0;wrong=[];show()}
+function show(){
+  if(i>=Q.length)return end();
+  const q=Q[i],k=q[1].split(" ")[0];
+  const others=sh(D.filter(x=>x[0]==q[0]&&x!==q&&x[1].split(" ")[0]!=k)).slice(0,3);
+  const opts=sh([q,...others]);
+  $.innerHTML=`<div class="t"><span>${i+1} / ${Q.length}</span><span>${score} дұрыс</span></div><div class="bar"><i style="width:${i/Q.length*100}%"></i></div>
+  <p class="s">Дұрыс анықтаманы таңдаңыз</p><h2>${esc(q[1])}</h2>`+
+  opts.map((o,j)=>`<button class="b" data-j="${j}">${esc(o[2])}</button>`).join("")+`<div id="nx"></div>`;
+  $.querySelectorAll("[data-j]").forEach(b=>b.onclick=()=>{
+    const ok=opts[+b.dataset.j]===q;
+    $.querySelectorAll("[data-j]").forEach(x=>{x.disabled=true;if(opts[+x.dataset.j]===q)x.classList.add("ok")});
+    if(ok)score++;else{b.classList.add("er");wrong.push(q)}
+    $.querySelector(".t span:last-child").textContent=score+" дұрыс";
+    const n=document.getElementById("nx");
+    n.innerHTML=`<button class="p">${i+1<Q.length?"Келесі →":"Нәтиже"}</button>`;
+    n.firstChild.onclick=()=>{i++;show()};n.firstChild.focus();
+  });
+}
+function end(){
+  $.innerHTML=`<h1>Нәтиже: ${score} / ${Q.length}</h1><p class="s">${wrong.length?"Қателер төменде:":"Қате жоқ!"}</p>`+
+  wrong.map(q=>`<div class="m"><b>${esc(q[1])}</b><span>${esc(q[2])}</span></div>`).join("")+
+  (wrong.length?`<button class="p" id="rw">Қателерді қайталау</button> `:"")+`<button class="g" id="ag">Қайта бастау</button><button class="g" id="hm">Мәзір</button>`;
+  const w=wrong.slice();
+  if(wrong.length)document.getElementById("rw").onclick=()=>run(sh(w));
+  document.getElementById("ag").onclick=()=>run(sh(Q));
+  document.getElementById("hm").onclick=home;
+}
+home();
+</script>
+</body>
+</html>
